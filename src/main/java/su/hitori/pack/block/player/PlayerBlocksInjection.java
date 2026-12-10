@@ -24,7 +24,8 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.component.Tool;
 import net.minecraft.world.level.GameType;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import org.bukkit.Material;
 import org.bukkit.craftbukkit.CraftWorld;
 import org.bukkit.craftbukkit.entity.CraftPlayer;
@@ -172,7 +173,7 @@ public final class PlayerBlocksInjection extends ChannelInboundHandlerAdapter {
             }
 
             // sound
-            SoundType soundType = SoundType.STONE;
+            BlockSoundSet blockSoundSet = level.getServerLevel().registryAccess().get(BlockSoundSets.STONE).map(Holder::value).orElse(BlockSoundSet.EMPTY);
             MinecraftServer.getServer().getPlayerList().broadcast(
                     null,
                     destroyPos.getX(),
@@ -181,13 +182,13 @@ public final class PlayerBlocksInjection extends ChannelInboundHandlerAdapter {
                     64.0F,
                     ((CraftWorld) level.getWorld()).getHandle().dimension(),
                     new ClientboundSoundPacket(
-                            Holder.direct(soundType.getBreakSound()),
+                            blockSoundSet.breakSound().orElseThrow(),
                             SoundSource.BLOCKS,
                             destroyPos.getX() + .5,
                             destroyPos.getY() + .5,
                             destroyPos.getZ() + .5,
-                            (soundType.getVolume() + 1.0F) / 2.0F,
-                            soundType.getPitch() * 0.8F,
+                            (blockSoundSet.volume() + 1.0F) / 2.0F,
+                            blockSoundSet.pitch() * 0.8F,
                             player.getRandom().nextLong()
                     )
             );

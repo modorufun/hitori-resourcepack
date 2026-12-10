@@ -51,7 +51,7 @@ dependencies {
 
     compileOnly("su.hitori:hitori:${property("hitori_version")}")
     compileOnly("net.coreprotect:coreprotect:23.2")
-    compileOnly("com.sk89q.worldguard:worldguard-bukkit:7.0.19-SNAPSHOT")
+    compileOnly("com.sk89q.worldguard:worldguard-bukkit:7.0.21-SNAPSHOT")
     compileOnly("net.skinsrestorer:skinsrestorer-api:15.10.0")
 
     implementation("com.github.justlofe:FastBytes:${property("fastbytes_version")}")
